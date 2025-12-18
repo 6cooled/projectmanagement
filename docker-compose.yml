@@ -1,0 +1,28 @@
+version: "3"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "5000:5000"
+    networks:
+      - mern-network
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+
+  mongo:
+    image: mongo:latest
+    networks:
+      - mern-network
+    ports:
+      - "27017:27017"
+   
+networks:
+  mern-network:
+    driver: bridge
+     
